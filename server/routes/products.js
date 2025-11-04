@@ -100,6 +100,7 @@ router.put('/:id', async (req, res) => {
 });
 
 // Удалить товар
+// Удалить товар
 router.delete('/:id', async (req, res) => {
     try {
         const product = await Product.findByPk(req.params.id);
@@ -108,13 +109,22 @@ router.delete('/:id', async (req, res) => {
             return res.status(404).json({ message: 'Товар не найден' });
         }
 
+        // Проверяем, используется ли товар в заказах
+        const { OrderItem } = require('../models');
+        const orderItems = await OrderItem.findAll({ where: { productId: product.id } });
+        
+        if (orderItems.length > 0) {
+            return res.status(400).json({ 
+                message: 'Невозможно удалить товар: он используется в заказах' 
+            });
+        }
+
         await product.destroy();
         res.json({ message: 'Товар удален' });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
 });
-
 // Создать тестовые продукты
 router.post('/seed', async (req, res) => {
     try {

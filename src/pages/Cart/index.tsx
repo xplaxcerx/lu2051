@@ -95,8 +95,8 @@ export const Cart = () => {
         </div>
     }
     const onClickClose = () => {
-        // setIsOrderModalOpened(false);
-        // refetchCart();
+        setIsOrderModalOpened(false);
+        removeAllCart();
     }
     return (
         isLoadingCart ?
@@ -159,7 +159,7 @@ export const Cart = () => {
                         </div>
                         <div className={styles.deliverySection}>
                             <div className={styles.deliveryQuestion}>
-                                <h3>🚚 Нужна доставка?</h3>
+                                <h3>�� Нужна доставка?</h3>
                                 <p className={isDelivery ? styles.activeDelivery : ''} onClick={() => setIsDelivery(true)}>Да</p>
                                 <p className={!isDelivery ? styles.activeDelivery : ''} onClick={() => setIsDelivery(false)}>Нет</p>
                             </div>
